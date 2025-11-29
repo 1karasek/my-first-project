@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ <nav>
+  <a href="index.html">Главная</a> |
+  <a href="myprojects.html">Мои проекты</a>
+ </nav>
+
+<h1>Обо мне</h1>
+
+<p>Меня зовут Дмитрий, и я начинающий веб-разработчик. Мне нравится изучать HTML, CSS и JavaScript. Получается пока не очень, но дальше - только лучше</p>
+<h2>Мои интересы</h2>
+
+<ul>
+    <li>Астрономия</li>
+    <li>Математические задачи</li>
+    <li>Футбол</li>
+</ul>
+
+<img src="images/my-photo.jpg" alt="Фотография Дмитрия" width="200">
+<h2>Связаться со мной</h2>
+
+<form action="/send-message.php" method="post">
+    <label>Имя: <input type="text" name="name" required></label><br>
+    <label>Email: <input type="email" name="email" required></label><br>
+    <label>Сообщение: <textarea name="message" rows="5"></textarea></label><br>
+    <input type="submit" value="Отправить">
+</form>
+
+<!-- Добавлен блок для интерактивной кнопки -->
+<div class="interactive-section">
+    <h2>Интерактив</h2>
+    <div class="button-container">
+        <button id="interactiveBtn" class="interactive-button">Нажми меня</button>
+        <span id="clickCounter" class="counter">0</span>
+    </div>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+CSS,
+/* Общие стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5; /* Приятный серый фон */
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Фоновое изображение по бокам с вырезом по центру */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+
+    /* Маска для скрытия центральной области */
+    mask-image: linear-gradient(
+            to right,
+            black 0%,
+            black calc(50% - 400px),
+            transparent calc(50% - 400px),
+            transparent calc(50% + 400px),
+            black calc(50% + 400px),
+            black 100%
+    );
+
+}
+
+/* Контейнер фиксированной ширины по центру */
+body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* Навигация */
+nav {
+    background-color: #2c3e50;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #3498db;
+    text-decoration: underline;
+}
+
+/* Заголовки */
+h1 {
+    color: #2c3e50;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.5rem;
+}
+
+/* Параграфы */
+p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    line-height: 1.7;
+}
+
+/* Список проектов */
+ul {
+    list-style-type: none;
+    margin-bottom: 2rem;
+}
+
+li {
+    background-color: #ecf0f1;
+    margin-bottom: 0.5rem;
+    padding: 12px 15px;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+li:hover {
+    background-color: #d5dbdb;
+    transform: translateX(5px);
+}
+
+/* Ссылки на проекты */
+a[target="_blank"] {
+    display: inline-block;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin: 1rem 0;
+    text-align: center;
+}
+
+a[target="_blank"]:hover {
+    background: linear-gradient(135deg, #2980b9, #3498db);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+/* Изображения проектов */
+img {
+    display: block;
+    margin: 1rem auto 2rem auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 3px solid #2c3e50;
+}
+
+/* Разделитель между проектами */
+p + a[target="_blank"] {
+    margin-top: 0.5rem;
+}
+
+/* Отступы для лучшей читаемости */
+p:not(:first-of-type) {
+    margin-top: 1.5rem;
+}
